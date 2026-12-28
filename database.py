@@ -102,11 +102,11 @@ SAMPLE_STUDENTS = [
 ]
 
 SAMPLE_TEACHERS = [
-    ("Dr. Meera Sen", "Mathematics", "9830011223", "meera.sen@greenvalley.edu"),
-    ("Rajesh Kulkarni", "Physics", "9830011224", "rajesh.k@greenvalley.edu"),
-    ("Sunita Banerjee", "English", "9830011225", "sunita.b@greenvalley.edu"),
-    ("Vikram Rao", "Computer Science", "9830011226", "vikram.r@greenvalley.edu"),
-    ("Neha Kapoor", "Chemistry", "9830011227", "neha.k@greenvalley.edu"),
+    ("Dr. Meera Sen", "Mathematics", "9830011223", "meera.sen@bsscps.edu"),
+    ("Rajesh Kulkarni", "Physics", "9830011224", "rajesh.k@bsscps.edu"),
+    ("Sunita Banerjee", "English", "9830011225", "sunita.b@bsscps.edu"),
+    ("Vikram Rao", "Computer Science", "9830011226", "vikram.r@bsscps.edu"),
+    ("Neha Kapoor", "Chemistry", "9830011227", "neha.k@bsscps.edu"),
 ]
 
 SAMPLE_ATTENDANCE = [

@@ -1,6 +1,10 @@
-# School Management System (Web App)
+<p align="center">
+  <img src="static/logo.jpg" alt="BSS Central Public School Logo" width="140" />
+</p>
 
-Your Tkinter + MySQL School Management System has been converted into a responsive **Python Flask + SQLite** web app so you can run it in your browser and share a live link with anyone!
+# BSS Central Public School — School Management System
+
+Your Tkinter + MySQL School Management System has been converted into a responsive **Python Flask + SQLite** web app for **BSS Central Public School**, with both an editable portal and a strict view-only preview link!
 
 **Live Demo (Editable):** https://school-management-system-kappa-lac.vercel.app  
 **Live Demo (View-Only):** https://school-management-readonly.vercel.app (set `READ_ONLY=1` to hide all forms/actions and block `POST`/`PUT`/`DELETE` with HTTP `403`)

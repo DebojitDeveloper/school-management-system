@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>School Management System</title>
+  <title>BSS Central Public School — School Management System</title>
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='logo.jpg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,15 +21,12 @@
     <!-- Sidebar -->
     <aside id="sidebar" class="sidebar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 10L12 5 2 10l10 5 10-5z" />
-            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
-          </svg>
+        <div class="brand-logo">
+          <img src="{{ url_for('static', filename='logo.jpg') }}" alt="BSS Central Public School Logo" />
         </div>
-        <div>
-          <div class="brand-title">EduManage</div>
-          <div class="brand-sub">School Portal</div>
+        <div class="brand-text">
+          <div class="brand-title">BSS Central Public School</div>
+          <div class="brand-sub">Management Portal</div>
         </div>
       </div>
 
@@ -135,9 +133,14 @@
         <!-- DASHBOARD VIEW -->
         <section id="tab-dashboard" class="tab-panel active">
           <div class="welcome-banner">
-            <div>
-              <h2>{% if read_only %}School Management Portal{% else %}Welcome, Administrator!{% endif %}</h2>
-              <p>{% if read_only %}Browse live school records for students, teachers, attendance, fees, and examinations. This shared link is view-only.{% else %}Manage students, teachers, attendance, fees, and examinations from one shareable web portal.{% endif %}</p>
+            <div class="banner-brand">
+              <div class="banner-logo">
+                <img src="{{ url_for('static', filename='logo.jpg') }}" alt="BSS Central Public School Logo" />
+              </div>
+              <div>
+                <h2>BSS Central Public School</h2>
+                <p>{% if read_only %}Browse live school records for students, teachers, attendance, fees, and examinations. This shared link is view-only.{% else %}Welcome, Administrator! Manage students, teachers, attendance, fees, and examinations from one shareable web portal.{% endif %}</p>
+              </div>
             </div>
             <div class="quick-actions">
               {% if read_only %}
@@ -336,7 +339,7 @@
       </main>
 
       <footer class="footer">
-        School Management System{% if read_only %} (View-Only){% endif %} &middot; Built with Python Flask &amp; SQLite
+        BSS Central Public School &mdash; School Management System{% if read_only %} (View-Only){% endif %} &middot; Built with Python Flask &amp; SQLite
       </footer>
     </div>
   </div>
