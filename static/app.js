@@ -1,4 +1,5 @@
 const CONFIG = window.APP_CONFIG || {};
+const READ_ONLY = Boolean(window.READ_ONLY);
 const state = {
   activeTab: "dashboard",
   selectedIds: {},
@@ -83,8 +84,10 @@ function switchTab(tab) {
     refreshDashboard();
   } else {
     const cfg = CONFIG[tab];
-    document.getElementById("pageTitle").textContent = `${cfg.label} Management`;
-    document.getElementById("pageSubtitle").textContent = `Add, update, search, or delete ${cfg.label.toLowerCase()} records`;
+    document.getElementById("pageTitle").textContent = READ_ONLY ? cfg.label : `${cfg.label} Management`;
+    document.getElementById("pageSubtitle").textContent = READ_ONLY
+      ? `Browse and search ${cfg.label.toLowerCase()} records (view-only)`
+      : `Add, update, search, or delete ${cfg.label.toLowerCase()} records`;
     loadRecords(tab);
   }
   toggleSidebar(false);
@@ -244,10 +247,14 @@ async function loadRecords(entity) {
     const data = await apiFetch(url);
     state.records[entity] = data.records || [];
 
-    const colSpan = cfg.fields.length + 2 + (entity === "examinations" ? 1 : 0);
+    const colSpan = cfg.fields.length + (READ_ONLY ? 1 : 2) + (entity === "examinations" ? 1 : 0);
     if (state.records[entity].length === 0) {
       tbody.innerHTML = `<tr><td colspan="${colSpan}" class="empty-cell">${
-        query ? "No matching records found." : "No records yet. Use the form above to add one."
+        query
+          ? "No matching records found."
+          : READ_ONLY
+            ? "No records available."
+            : "No records yet. Use the form above to add one."
       }</td></tr>`;
       return;
     }
@@ -262,6 +269,15 @@ async function loadRecords(entity) {
           const pct = row.total_marks > 0 ? Math.round((row.marks_obtained / row.total_marks) * 100) : 0;
           const pillClass = pct >= 80 ? "pill-success" : pct >= 60 ? "pill-info" : "pill-warning";
           extra = `<td><span class="pill ${pillClass}">${pct}%</span></td>`;
+        }
+        if (READ_ONLY) {
+          return `
+            <tr>
+              <td><strong>#${escapeHtml(pk)}</strong></td>
+              ${cells}
+              ${extra}
+            </tr>
+          `;
         }
         return `
           <tr class="${selectedId == pk ? "selected" : ""}" onclick="selectRecord('${entity}', ${pk})">
@@ -295,6 +311,7 @@ function showAll(entity) {
 }
 
 function selectRecord(entity, id) {
+  if (READ_ONLY) return;
   const cfg = CONFIG[entity];
   const row = (state.records[entity] || []).find((r) => r[cfg.pk] == id);
   if (!row) return;
@@ -338,6 +355,7 @@ function clearForm(entity) {
 
 async function handleSubmit(event, entity) {
   event.preventDefault();
+  if (READ_ONLY) return;
   const cfg = CONFIG[entity];
   const payload = {};
   cfg.fields.forEach((f) => {
@@ -378,6 +396,7 @@ function promptDeleteSelected(entity) {
 }
 
 function confirmDelete(entity, id) {
+  if (READ_ONLY) return;
   const cfg = CONFIG[entity];
   const extraNote =
     entity === "students"
@@ -405,6 +424,7 @@ function confirmDelete(entity, id) {
 }
 
 function confirmResetDemo() {
+  if (READ_ONLY) return;
   openModal(
     "Reset Demo Data",
     "This replaces all current records with the original sample school dataset. Continue?",

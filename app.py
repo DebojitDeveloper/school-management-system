@@ -85,6 +85,14 @@ TABLES = {
     },
 }
 
+def is_read_only() -> bool:
+    return os.environ.get("READ_ONLY", "0").strip().lower() in ("1", "true", "yes")
+
+
+def read_only_response():
+    return jsonify({"error": "This is a view-only version. Changes are disabled."}), 403
+
+
 # Ensure database exists & is seeded on first import and after cold resets
 init_db()
 
@@ -192,12 +200,12 @@ def fetch_records(entity: str, keyword: str = ""):
 
 @app.route("/")
 def index():
-    return render_template("index.html", tables=TABLES)
+    return render_template("index.html", tables=TABLES, read_only=is_read_only())
 
 
 @app.route("/api/health")
 def health():
-    return jsonify({"status": "ok"})
+    return jsonify({"status": "ok", "read_only": is_read_only()})
 
 
 @app.route("/api/dashboard")
@@ -309,6 +317,8 @@ def list_records(entity):
 
 @app.route("/api/records/<entity>", methods=["POST"])
 def create_record(entity):
+    if is_read_only():
+        return read_only_response()
     if entity not in TABLES:
         return jsonify({"error": "Unknown table"}), 404
 
@@ -339,6 +349,8 @@ def create_record(entity):
 
 @app.route("/api/records/<entity>/<int:record_id>", methods=["PUT"])
 def update_record(entity, record_id):
+    if is_read_only():
+        return read_only_response()
     if entity not in TABLES:
         return jsonify({"error": "Unknown table"}), 404
 
@@ -364,6 +376,8 @@ def update_record(entity, record_id):
 
 @app.route("/api/records/<entity>/<int:record_id>", methods=["DELETE"])
 def delete_record(entity, record_id):
+    if is_read_only():
+        return read_only_response()
     if entity not in TABLES:
         return jsonify({"error": "Unknown table"}), 404
 
@@ -408,6 +422,8 @@ def export_csv(entity):
 
 @app.route("/api/reset-demo", methods=["POST"])
 def api_reset_demo():
+    if is_read_only():
+        return read_only_response()
     try:
         reset_demo_data()
         return jsonify({"message": "Sample demo data restored!"})

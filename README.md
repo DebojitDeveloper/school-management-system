@@ -2,7 +2,8 @@
 
 Your Tkinter + MySQL School Management System has been converted into a responsive **Python Flask + SQLite** web app so you can run it in your browser and share a live link with anyone!
 
-**Live Demo:** https://school-management-system-kappa-lac.vercel.app
+**Live Demo (Editable):** https://school-management-system-kappa-lac.vercel.app  
+**Live Demo (View-Only):** https://school-management-readonly.vercel.app (set `READ_ONLY=1` to hide all forms/actions and block `POST`/`PUT`/`DELETE` with HTTP `403`)
 
 ## Features
 - **Dashboard**: Live counts for Students, Teachers, Attendance, Fees, and Examinations, plus Attendance Overview, Fee Collection Summary, and Recent Exam Results.
